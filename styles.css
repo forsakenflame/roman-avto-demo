@@ -20,7 +20,7 @@
   --font-d: 'Geologica', system-ui, -apple-system, sans-serif;
   --font-t: 'Geologica', system-ui, -apple-system, sans-serif;
   --pad: clamp(18px, 4vw, 40px);
-  --sec: clamp(72px, 11vw, 140px);
+  --sec: clamp(44px, 6vw, 80px); /* отступ раздела сверху и снизу: без огромных пустот между разделами */
   --head-h: 68px;
   color-scheme: dark;
 }
@@ -226,6 +226,7 @@ em { font-style: normal; color: var(--accent); }
   .hero { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; padding-top: calc(var(--head-h) + 28px); padding-bottom: 88px; }
   .hero__title { max-width: 16ch; }
   .stage { margin-top: 8px; margin-right: -6%; }
+  .stage::before { top: 0; } /* луч софита начинается под кнопками, а не светит на «Продать своё» */
   .hero__rating { bottom: 22px; }
 }
 @media (max-width: 520px) {

@@ -557,15 +557,20 @@
   const modal = $('#modal');
   let modalCar = null, lastFocus = null, closeTimer = 0;
   const track = $('#galTrack'), dotsEl = $('#galDots');
-  let slideCount = 0, slideNow = 0;
+  let slideCount = 0, slideNow = 0, settleTimer = 0;
+  // Бесконечная листалка: по краям стоят копии последнего и первого кадра. Долистали до копии —
+  // незаметно перескакиваем на настоящий кадр, и можно листать по кругу в обе стороны.
+  const looped = () => slideCount > 1;
+  const off = () => (looped() ? 1 : 0);
+  const cloneOf = (html) => html.replace('<div class="gal__slide', '<div aria-hidden="true" class="is-clone gal__slide');
   const fillGallery = (c) => {
     const d = t();
     const slides = c.photosBig.length
       ? c.photosBig.map((src, i) => `<div class="gal__slide gal__slide--photo"><img class="gal__bg" src="${esc(src)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" ${i ? 'loading="lazy"' : ''} onerror="raImgErr(this)">${imgHTML(src, c, i === 0)}</div>`)
       : [silSVG(c.body, c.hex), viewSVG(c, false), viewSVG(c, true)].map((svg, i) =>
-          `<div class="gal__slide">${svg}<span class="gal__cap">${esc([d.views.side, d.views.front, d.views.rear][i])} · ${esc(d.drawNote)}</span></div>`);
+          `<div class="gal__slide">${svg}<span class="gal__cap" data-v="${i}">${esc([d.views.side, d.views.front, d.views.rear][i])} · ${esc(d.drawNote)}</span></div>`);
     slideCount = slides.length; slideNow = 0;
-    track.innerHTML = slides.join('');
+    track.innerHTML = (looped() ? [cloneOf(slides[slideCount - 1]), ...slides, cloneOf(slides[0])] : slides).join('');
     resetTrack();
     dotsEl.innerHTML = slideCount > 1 ? slides.map((_, i) => `<span${i ? '' : ' class="is-on"'}></span>`).join('') : '';
     $('#galPrev').hidden = $('#galNext').hidden = slideCount < 2;
@@ -577,7 +582,7 @@
   const mPic = $('#mPic');
   const fitPic = () => {
     mPic.style.removeProperty('--ar');
-    const img = $('.gal__slide--photo img:not(.gal__bg)', track);
+    const img = $('.gal__slide--photo:not(.is-clone) img:not(.gal__bg)', track);
     if (!img) return;
     const set = () => {
       if (!img.naturalWidth || !img.isConnected) return;
@@ -590,27 +595,41 @@
   // поэтому зовём это и после показа окна. Привязку к кадрам на миг выключаем, чтобы она не вернула прежний кадр.
   const resetTrack = () => {
     track.style.scrollSnapType = 'none';
-    track.scrollLeft = 0;
+    track.scrollLeft = off() * track.clientWidth;
     slideNow = 0;
     requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
   };
   const updateArrows = () => {
-    $('#galPrev').disabled = slideNow <= 0;
-    $('#galNext').disabled = slideNow >= slideCount - 1;
+    $('#galPrev').disabled = !looped() && slideNow <= 0;
+    $('#galNext').disabled = !looped() && slideNow >= slideCount - 1;
     $$('span', dotsEl).forEach((dot, i) => dot.classList.toggle('is-on', i === slideNow));
   };
+  // со стрелок можно уйти на копию за краем (-1 или slideCount), дальше сработает перескок
   const goSlide = (i) => {
-    i = Math.max(0, Math.min(slideCount - 1, i));
-    track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+    i = looped() ? Math.max(-1, Math.min(slideCount, i)) : Math.max(0, Math.min(slideCount - 1, i));
+    track.scrollTo({ left: (i + off()) * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  // встали на копию — переносимся на тот же кадр в середине ленты (картинка та же, глазу не видно)
+  const settle = () => {
+    if (!looped()) return;
+    const w = track.clientWidth || 1, pos = Math.round(track.scrollLeft / w);
+    if (pos !== 0 && pos !== slideCount + 1) return;
+    track.style.scrollSnapType = 'none';
+    track.scrollLeft += (pos === 0 ? slideCount : -slideCount) * w;
+    requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
   };
   let galRaf = 0;
   track.addEventListener('scroll', () => {
     cancelAnimationFrame(galRaf);
     galRaf = requestAnimationFrame(() => {
-      const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      const pos = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      const i = slideCount ? (((pos - off()) % slideCount) + slideCount) % slideCount : 0;
       if (i !== slideNow) { slideNow = i; updateArrows(); }
     });
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 160);
   }, { passive: true });
+  track.addEventListener('scrollend', () => { clearTimeout(settleTimer); settle(); });
   $('#galPrev').addEventListener('click', () => goSlide(slideNow - 1));
   $('#galNext').addEventListener('click', () => goSlide(slideNow + 1));
 
@@ -630,7 +649,7 @@
   const fillModal = (c, keepSlide) => {
     const d = t();
     if (keepSlide) { // при смене языка подписи меняем, а листалку не сбрасываем
-      $$('.gal__cap', track).forEach((cap, i) => { cap.textContent = `${[d.views.side, d.views.front, d.views.rear][i]} · ${d.drawNote}`; });
+      $$('.gal__cap', track).forEach((cap) => { const i = +cap.dataset.v; cap.textContent = `${[d.views.side, d.views.front, d.views.rear][i]} · ${d.drawNote}`; });
       $('#galTag').innerHTML = tag(c);
     } else fillGallery(c);
     fillFav(c);

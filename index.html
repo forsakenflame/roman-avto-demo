@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=49">
+  <link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body>
   <a class="skip" href="#catalog" data-i18n="skip">Перейти к каталогу</a>
@@ -103,6 +103,9 @@
                 <circle r="29" fill="#07090c"/>
                 <circle r="27.8" fill="none" stroke="#20262e" stroke-width="1.4"/>
                 <circle r="22" fill="#12161b"/>
+                <circle r="18" fill="#4b535d"/>
+                <circle r="15.6" fill="none" stroke="#2b3138" stroke-width="2.2" stroke-dasharray="1.1 2.4"/>
+                <circle r="18" fill="none" stroke="#6b747f" stroke-width=".6"/>
                 <circle r="13" fill="none" stroke="#262c34" stroke-width="4"/>
               </symbol>
               <symbol id="sSpokes" viewBox="-30 -30 60 60">
@@ -147,7 +150,7 @@
                 <stop offset="1" stop-color="#fff" stop-opacity="0"/>
               </linearGradient>
               <filter id="hGlow" x="-40%" y="-300%" width="180%" height="700%"><feGaussianBlur stdDeviation="2.4"/></filter>
-              <clipPath id="hClip"><path id="hBodyPath" d="M14 132C11 128 10 122 11 117C12 111 16 106 24 102C46 92 80 80.6 111.4 78.7C112.6 78.6 113.4 78.8 114 79C138 66 158 55 182 50C200 47 232 47 250 48.5C280 52 310 58 334 62L372 64L398 60C402 59.6 404 61.5 403.4 64.5L401 74C404 86 406 100 406 116C406 126 404 132 400 136H369.6A37 37 0 0 0 298.4 136H122A35 35 0 0 0 54 136H20C17 136 15 134.4 14 132Z"/></clipPath>
+              <clipPath id="hClip"><path id="hBodyPath" d="M14 132C11 128 10 122 11 117C12 111 16 106 24 102C36 90 68 78.2 111.4 78.7C112.6 78.6 113.4 78.8 114 79C138 66 158 55 182 50C200 47 232 47 250 48.5C280 52 310 58 334 62L372 64L398 60C402 59.6 404 61.5 403.4 64.5L401 74C404 86 406 100 406 116C406 126 404 132 400 136H369.6A37 37 0 0 0 298.4 136H122A35 35 0 0 0 54 136H20C17 136 15 134.4 14 132Z"/></clipPath>
             </defs>
             <ellipse class="hcar__shadow" cx="210" cy="160" rx="202" ry="8" fill="#000" opacity=".7"/>
             <use href="#hBodyPath" fill="url(#hBody)"/>
@@ -155,10 +158,14 @@
               <!-- блики: «плечо» над задним колесом и острая грань от переднего колеса к воздухозаборнику -->
               <ellipse cx="318" cy="76" rx="52" ry="10" fill="url(#hHaunch)"/>
               <path d="M126 123C170 115 220 106 262 101.5L263 104C221 109.5 172 118 128 126Z" fill="url(#hKnife)"/>
-              <path d="M26 103C48 93.4 80 82 113 80.1C92 83.6 56 94.6 29 107Z" fill="url(#hHood)"/>
+              <path d="M26 103.2C38 91.6 68 79.6 113 79.9C86 83.6 52 95.4 29 107.4Z" fill="url(#hHood)"/>
+              <path d="M34 99C50 89.4 76 82.6 114 82.4" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M36 101.6C54 92.6 80 86 116 85.4" fill="none" stroke="#5a0a12" stroke-opacity=".35" stroke-width="1"/>
               <ellipse cx="90" cy="93" rx="36" ry="7.5" transform="rotate(-11 90 93)" fill="url(#hHaunch)"/>
               <path d="M62 100C80 93.5 98 88.6 118 86.6" fill="none" stroke="#ffc2b8" stroke-opacity=".32" stroke-width="1"/>
-              <path d="M25.5 101.6C48 92.2 80 80.9 112 79" fill="none" stroke="#ffd6cf" stroke-opacity=".75" stroke-width="1.1"/>
+              <path d="M25.5 101.6C37.5 90 68 78.6 112 79" fill="none" stroke="#ffd6cf" stroke-opacity=".8" stroke-width="1.1"/>
+              <path d="M300 92C322 85.6 352 81.6 386 81" fill="none" stroke="#ffc2b8" stroke-opacity=".3" stroke-width="1"/>
+              <path d="M140 112C170 108 200 104.6 214 103.4" fill="none" stroke="#5a0a12" stroke-opacity=".3" stroke-width="1"/>
               <path d="M184 49.4C204 46.9 232 46.9 250 48.2" fill="none" stroke="#ffc0b5" stroke-opacity=".55" stroke-width="1"/>
               <path d="M128 134.4H294" stroke="#ff7a6c" stroke-opacity=".3" stroke-width=".8"/>
             </g>
@@ -174,6 +181,15 @@
             <!-- зеркало -->
             <path d="M141 81C142 76 148 73.5 155 74.5L157.5 81Z" fill="#c4202b"/>
             <path d="M141.5 80.5 157 80.5" stroke="#3a0810" stroke-width="1.2"/>
+            <path d="M149.5 81.2v2.6" stroke="#3a0810" stroke-width="1.6"/>
+            <!-- ручка двери под воздухозаборником, боковые габариты -->
+            <path d="M193 95.6h13" stroke="#3a0810" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M193 94.6h13" stroke="#ff9a8c" stroke-opacity=".35" stroke-width=".7" stroke-linecap="round"/>
+            <path d="M45 115.6h6" stroke="#ffad33" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M389 109.5h7" stroke="#c4101d" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- стекло над мотором с рёбрами -->
+            <path d="M268 58.4C290 60.8 310 64 330 66.8L329 70.6C309 68.2 289 65.4 266.5 62.6Z" fill="#11161c"/>
+            <path d="M276 60.2 275 64.4M286 61.4 285 65.6M296 62.7 295 66.9M306 64 305 68.2M316 65.3 315 69.4" stroke="#39414b" stroke-width="1"/>
             <!-- дверь, лючок -->
             <path d="M132 83 135 132" stroke="#3a0810" stroke-width="1.2" stroke-opacity=".7"/>
             <circle cx="276" cy="83" r="4.2" fill="none" stroke="#3a0810" stroke-opacity=".55" stroke-width="1"/>
@@ -186,6 +202,8 @@
             <path d="M18 123.5h20M18 127h21" stroke="#2a3038" stroke-width="1"/>
             <path d="M11 134C22 137.5 40 138.5 56 138" stroke="#0b0d11" stroke-width="3.4" stroke-linecap="round"/>
             <path d="M124 138H297" stroke="#0b0d11" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M128 136.4H293" stroke="#4a525c" stroke-opacity=".7" stroke-width=".7"/>
+            <path d="M13 133.8C24 136.8 40 137.4 54 137" fill="none" stroke="#5b636d" stroke-opacity=".8" stroke-width=".8"/>
             <path d="M371 135.5C385 135.5 397 133.5 404 128" stroke="#0b0d11" stroke-width="4" stroke-linecap="round"/>
             <!-- фара: корпус есть всегда, свет включается после остановки -->
             <path class="hcar__head" d="M14 110.5C18 104.5 26 101.4 35 99.6L60 93.2C62.2 92.7 63.4 94 62.2 95.6L58.8 99.2C50 101.4 40 103.6 31 105.8C24 107.6 18.5 109.8 15.2 112.6Z"/>
@@ -551,8 +569,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=49"></script>
-  <script src="i18n.js?v=49"></script>
-  <script src="script.js?v=49"></script>
+  <script src="data.js?v=52"></script>
+  <script src="i18n.js?v=52"></script>
+  <script src="script.js?v=52"></script>
 </body>
 </html>
