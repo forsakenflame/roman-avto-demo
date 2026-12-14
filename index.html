@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="styles.css?v=55">
 </head>
 <body>
   <a class="skip" href="#catalog" data-i18n="skip">Перейти к каталогу</a>
@@ -36,6 +36,19 @@
         </g>
         <circle r="5" fill="#9aa6b4"/>
       </symbol>
+      <!-- плитки «Кузов»: металл, синяя подсветка выбранной, стекло, диски -->
+      <linearGradient id="tBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f4f7fb"/><stop offset=".2" stop-color="#c4cdd7"/><stop offset=".5" stop-color="#7d8895"/><stop offset=".78" stop-color="#363e48"/><stop offset="1" stop-color="#181c22"/>
+      </linearGradient>
+      <linearGradient id="tOn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e3f1ff"/><stop offset=".2" stop-color="#86c1ff"/><stop offset=".52" stop-color="#2f7fd6"/><stop offset=".8" stop-color="#143c69"/><stop offset="1" stop-color="#0a1726"/>
+      </linearGradient>
+      <linearGradient id="tGlass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3a4a5c"/><stop offset=".55" stop-color="#121820"/><stop offset="1" stop-color="#0a0d12"/>
+      </linearGradient>
+      <radialGradient id="tRim"><stop offset="0" stop-color="#a7b1bc"/><stop offset=".7" stop-color="#5d6772"/><stop offset="1" stop-color="#262c33"/></radialGradient>
+      <radialGradient id="tShadow"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <radialGradient id="tLamp"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#cfe6ff" stop-opacity=".9"/><stop offset="1" stop-color="#6fb2ff" stop-opacity="0"/></radialGradient>
       <linearGradient id="silShade" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
         <stop offset=".42" stop-color="#fff" stop-opacity=".06"/>
@@ -569,8 +582,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=52"></script>
-  <script src="i18n.js?v=52"></script>
-  <script src="script.js?v=52"></script>
+  <script src="data.js?v=55"></script>
+  <script src="i18n.js?v=55"></script>
+  <script src="script.js?v=55"></script>
 </body>
 </html>

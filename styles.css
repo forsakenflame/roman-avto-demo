@@ -299,25 +299,41 @@ main, .footer { overflow-x: clip; }
 /* iPhone увеличивает страницу при нажатии на поле со шрифтом меньше 16px */
 @media (hover: none) { .pick--ghost select { font-size: 16px; } }
 
-/* Кузов — плитки с иконками */
-.tiles { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 8px; }
+/* Кузов — плитки-«боксы шоурума»: объёмный силуэт машины на подсвеченном полу.
+   Выбранная машина становится синей и включает фары; при наведении фары тоже загораются. */
+.tiles { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; }
 .tile {
-  position: relative; display: grid; justify-items: start; gap: 8px; min-height: 92px; padding: 14px 16px 13px;
-  border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft);
-  text-align: left; cursor: pointer;
-  transition: border-color .18s var(--ease), background-color .18s var(--ease), color .18s var(--ease), transform .14s var(--ease);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px 8px;
+  min-height: 112px; padding: 10px 14px 12px; border-radius: 14px; border: 1px solid var(--line); overflow: hidden;
+  background: radial-gradient(85% 50% at 50% 72%, rgba(160, 190, 230, .09), transparent 70%), linear-gradient(180deg, #161b22, #0d1015);
+  color: var(--ink-soft); text-align: left; cursor: pointer;
+  transition: border-color .18s var(--ease), transform .14s var(--ease);
 }
-.tile__ic { width: 62px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
-.tile__name { font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.tile__n { position: absolute; right: 12px; top: 12px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
-.tile[aria-pressed="true"] { border-color: var(--accent); background: rgba(77,159,242,.13); color: var(--accent); }
-.tile[aria-pressed="true"] .tile__n { color: var(--accent); }
+/* подсветка пола выбранной плитки — отдельным слоем, чтобы менялась плавно (фон сам не анимируется) */
+.tile::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease);
+  background: radial-gradient(85% 55% at 50% 72%, rgba(77, 159, 242, .26), transparent 70%), linear-gradient(180deg, rgba(77, 159, 242, .07), transparent 60%);
+}
+.tile__ic { position: relative; grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 160 / 60; fill: none; stroke: none; transition: transform .5s var(--ease); }
+.tile__ic .tc__on, .tile__ic .tc__lamp { opacity: 0; transition: opacity .35s var(--ease); }
+.tile__name { position: relative; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile__n {
+  position: relative; min-width: 24px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, .06);
+  font-size: 12px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink-soft);
+}
+.tile__n:empty { visibility: hidden; }
+.tile[aria-pressed="true"] { border-color: var(--accent); }
+.tile[aria-pressed="true"]::before { opacity: 1; }
+.tile[aria-pressed="true"] .tc__on, .tile[aria-pressed="true"] .tc__lamp { opacity: 1; }
+.tile[aria-pressed="true"] .tile__n { background: var(--accent); color: var(--accent-ink); }
 .tile.is-zero { opacity: .45; }
 .tile:active { transform: scale(.97); }
 @media (hover: hover) {
-  .tile:not([aria-pressed="true"]):hover { border-color: rgba(196,214,236,.28); color: var(--ink); }
-  .tile:hover .tile__ic { transform: translateX(3px); }
+  .tile:not([aria-pressed="true"]):hover { border-color: rgba(196,214,236,.28); }
+  .tile:hover .tc__lamp { opacity: 1; }
+  .tile:hover .tile__ic { transform: translateX(-4px); }
 }
+
 
 /* Цена — переключатель со скользящей подсветкой */
 .seg {
@@ -356,7 +372,8 @@ main, .footer { overflow-x: clip; }
   /* плитки кузова — одна листаемая строка */
   .tiles { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--fp)); padding-inline: var(--fp); scroll-padding-inline: var(--fp); scroll-snap-type: x proximity; }
   .tiles::-webkit-scrollbar { display: none; }
-  .tile { flex: 0 0 auto; min-width: 124px; padding-right: 34px; scroll-snap-align: start; }
+  .tile { flex: 0 0 auto; min-width: 158px; min-height: 104px; scroll-snap-align: start; } /* длинное казахское название расширяет плитку */
+  .tile__ic { width: 130px; justify-self: center; }
 }
 @media (max-width: 760px) {
   .finder { --fp: 16px; gap: 18px; }
