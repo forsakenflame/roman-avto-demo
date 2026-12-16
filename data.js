@@ -16,9 +16,10 @@ window.RA_CONFIG = {
     cars: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRzoVTF6EY1jYxU3XcMNHZjJz6cbIuWdRxiq_V0qG0-F-DpxJYC23uNJmi-qoKnqXSjfW-vM24AKRj9/pub?gid=1614072600&single=true&output=csv'
   },
 
-  // WhatsApp салона цифрами, без + (у них в Instagram: 77474017273).
-  // Пусто = демо: WhatsApp откроется с готовым текстом и спросит, кому отправить.
-  whatsapp: '',
+  // WhatsApp цифрами, без +. Сейчас стоит номер разработчика — чтобы на показе заявки
+  // реально приходили. Для салона заменить на их номер (в Instagram: 77474017273).
+  // Пусто = WhatsApp откроется с готовым текстом и спросит, кому отправить.
+  whatsapp: '77474842590',
 
   // Телефон салона для кнопки «Позвонить» (из их карточки 2ГИС). Пусто = кнопки нет.
   phone: '+7 777 242 13 44',
