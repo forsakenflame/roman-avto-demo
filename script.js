@@ -541,6 +541,7 @@
   let modalCar = null, lastFocus = null, closeTimer = 0;
   const track = $('#galTrack'), dotsEl = $('#galDots');
   let slideCount = 0, slideNow = 0, settleTimer = 0;
+  let galTarget = null, touching = false; // куда едет лента после стрелок; держит ли человек палец на фото
   // Бесконечная листалка: по краям стоят копии последнего и первого кадра. Долистали до копии —
   // незаметно перескакиваем на настоящий кадр, и можно листать по кругу в обе стороны.
   const looped = () => slideCount > 1;
@@ -579,7 +580,7 @@
   const resetTrack = () => {
     track.style.scrollSnapType = 'none';
     track.scrollLeft = off() * track.clientWidth;
-    slideNow = 0;
+    slideNow = 0; galTarget = null;
     requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
   };
   const updateArrows = () => {
@@ -587,19 +588,37 @@
     $('#galNext').disabled = !looped() && slideNow >= slideCount - 1;
     $$('span', dotsEl).forEach((dot, i) => dot.classList.toggle('is-on', i === slideNow));
   };
-  // со стрелок можно уйти на копию за краем (-1 или slideCount), дальше сработает перескок
-  const goSlide = (i) => {
-    i = looped() ? Math.max(-1, Math.min(slideCount, i)) : Math.max(0, Math.min(slideCount - 1, i));
-    track.scrollTo({ left: (i + off()) * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
-  };
-  // встали на копию — переносимся на тот же кадр в середине ленты (картинка та же, глазу не видно)
-  const settle = () => {
-    if (!looped()) return;
-    const w = track.clientWidth || 1, pos = Math.round(track.scrollLeft / w);
-    if (pos !== 0 && pos !== slideCount + 1) return;
+  // Перескок с копии на настоящий кадр (картинка та же, глазу не видно). Сдвигаем ровно на длину ленты.
+  const jump = (dir) => {
     track.style.scrollSnapType = 'none';
-    track.scrollLeft += (pos === 0 ? slideCount : -slideCount) * w;
+    track.scrollLeft += dir * slideCount * track.clientWidth;
     requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
+  };
+  // Стрелки считают от места, куда лента уже едет (galTarget), а не от округлённого текущего кадра:
+  // иначе при быстрых нажатиях лента разворачивалась и пролистывала все фото назад.
+  const goStep = (dir) => {
+    const w = track.clientWidth || 1;
+    let pos = galTarget ?? Math.round(track.scrollLeft / w);
+    if (looped()) {
+      // стоим (или едем) на копию у края и жмём дальше — сначала переносимся на настоящий кадр
+      if ((pos <= 0 && dir < 0) || (pos >= slideCount + 1 && dir > 0)) {
+        const d = pos <= 0 ? 1 : -1;
+        jump(d); pos += d * slideCount;
+      }
+      pos = Math.max(0, Math.min(slideCount + 1, pos + dir));
+    } else pos = Math.max(0, Math.min(slideCount - 1, pos + dir));
+    galTarget = pos;
+    track.scrollTo({ left: pos * w, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  // Лента остановилась на копии — переносимся на настоящий кадр. Только когда она стоит ровно на кадре
+  // и палец убран: раньше перескок срабатывал посреди свайпа, и лента уезжала на другое фото.
+  const settle = () => {
+    if (touching) return;
+    const w = track.clientWidth || 1, pos = Math.round(track.scrollLeft / w);
+    if (Math.abs(track.scrollLeft - pos * w) > 2) return; // ещё едет к кадру — дождёмся остановки
+    galTarget = null;
+    if (!looped() || (pos !== 0 && pos !== slideCount + 1)) return;
+    jump(pos === 0 ? 1 : -1);
   };
   let galRaf = 0;
   track.addEventListener('scroll', () => {
@@ -613,8 +632,14 @@
     settleTimer = setTimeout(settle, 160);
   }, { passive: true });
   track.addEventListener('scrollend', () => { clearTimeout(settleTimer); settle(); });
-  $('#galPrev').addEventListener('click', () => goSlide(slideNow - 1));
-  $('#galNext').addEventListener('click', () => goSlide(slideNow + 1));
+  // палец или колесо мыши — дальше листает сам человек, цель стрелок забываем
+  track.addEventListener('touchstart', () => { touching = true; galTarget = null; }, { passive: true });
+  const untouch = () => { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 160); };
+  track.addEventListener('touchend', untouch, { passive: true });
+  track.addEventListener('touchcancel', untouch, { passive: true });
+  track.addEventListener('wheel', () => { galTarget = null; }, { passive: true });
+  $('#galPrev').addEventListener('click', () => goStep(-1));
+  $('#galNext').addEventListener('click', () => goStep(1));
 
   const fillFav = (c) => {
     const on = favs.has(c.slug);
@@ -679,7 +704,7 @@
     if (modal.hidden) return;
     if (e.key === 'Escape') closeModal();
     if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/input|select|textarea/i.test(e.target.tagName)) {
-      goSlide(slideNow + (e.key === 'ArrowRight' ? 1 : -1));
+      goStep(e.key === 'ArrowRight' ? 1 : -1);
     }
     if (e.key === 'Tab') { // фокус не уходит из окна
       const f = $$('a[href], button:not([disabled])', modal);
