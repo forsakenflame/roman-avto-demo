@@ -314,8 +314,8 @@ main, .footer { overflow-x: clip; }
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease);
   background: radial-gradient(85% 55% at 50% 72%, rgba(77, 159, 242, .26), transparent 70%), linear-gradient(180deg, rgba(77, 159, 242, .07), transparent 60%);
 }
-.tile__ic { position: relative; grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 160 / 60; fill: none; stroke: none; transition: transform .5s var(--ease); }
-.tile__ic .tc__on, .tile__ic .tc__lamp { opacity: 0; transition: opacity .35s var(--ease); }
+.tile__ic { position: relative; grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 400 / 130; overflow: visible; transition: transform .5s var(--ease); }
+.tile__ic .tc__on, .tile__ic .tc__lamp { opacity: 0; will-change: opacity; transition: opacity .35s var(--ease); }
 .tile__name { position: relative; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile__n {
   position: relative; min-width: 24px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, .06);
@@ -423,7 +423,7 @@ main, .footer { overflow-x: clip; }
 .car--skel .car__body { gap: 6px; min-height: 142px; }
 .car__pic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: radial-gradient(70% 60% at 50% 70%, rgba(130, 175, 230, .14), transparent 70%); }
 .car__pic img { width: 100%; height: 100%; object-fit: cover; }
-.car__pic .sil { position: absolute; left: 8%; right: 8%; bottom: 14%; transition: transform .5s var(--ease); }
+.car__pic .sil { position: absolute; left: 6%; width: 82%; bottom: 9%; transition: transform .5s var(--ease); }
 .car__tag { white-space: nowrap; position: absolute; left: 12px; top: 12px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(12,15,19,.75); color: var(--ink); }
 .car__tag--new { background: var(--accent); color: var(--accent-ink); }
 .car__tag--hold { background: var(--warn); color: #1d1405; }
@@ -472,7 +472,7 @@ main, .footer { overflow-x: clip; }
 .cars__empty p { max-width: 44ch; }
 
 /* силуэт машины: цвет кузова — переменная --car */
-.sil { overflow: visible; }
+.sil { display: block; height: auto; overflow: visible; }
 .sil__body { fill: var(--car, #9aa6b4); }
 .sil__shade { fill: url(#silShade); }
 .sil__glass { fill: #18222e; }
@@ -690,7 +690,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .gal__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .gal__slide img.gal__bg { object-fit: cover; filter: blur(28px) saturate(1.2) brightness(.55); transform: scale(1.2); }
 .gal__slide--photo { overflow: hidden; background: #07090c; }
-.gal__slide .sil { position: absolute; left: 7%; right: 7%; bottom: 24%; }
+.gal__slide .sil { position: absolute; left: 7%; width: 86%; bottom: 22%; }
 .gal__cap { position: absolute; left: 16px; right: 16px; bottom: 34px; text-align: center; font-size: 13px; color: var(--ink-soft); }
 .gal__tag:not(:empty) { position: absolute; left: 0; top: 0; }
 .gal__tag .car__tag { left: 14px; top: 14px; }
@@ -719,7 +719,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .mini:active { transform: scale(.96); }
 .mini.is-done { color: var(--ok); }
 .share-field { width: 100%; min-height: 44px; margin-top: 8px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--accent); background: var(--bg-2); color: var(--ink); font-size: 16px; }
-.gal__slide .sil--view { left: 4%; right: 4%; bottom: 20%; }
+.gal__slide .sil--view { left: 4%; width: 92%; bottom: 20%; }
 @media (hover: hover) { .mini:hover { color: var(--ink); background: rgba(196,214,236,.07); } }
 .modal__body { padding: 32px 28px 28px; display: flex; flex-direction: column; }
 .modal__title { font: 700 26px/1.2 var(--font-d); letter-spacing: -0.02em; padding-right: 40px; }
@@ -774,7 +774,7 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 .cmp__lbl { position: sticky; left: 0; z-index: 1; width: 150px; padding-left: 28px !important; background: var(--surface); color: var(--ink-soft); font-weight: 400; }
 .cmp__pic { position: relative; aspect-ratio: 16 / 10; margin-bottom: 10px; border-radius: 12px; overflow: hidden; background: radial-gradient(70% 60% at 50% 70%, rgba(130,175,230,.16), transparent 70%), var(--bg-2); }
 .cmp__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cmp__pic .sil { position: absolute; left: 6%; right: 6%; bottom: 12%; }
+.cmp__pic .sil { position: absolute; left: 6%; width: 88%; bottom: 12%; }
 .cmp__name { font: 600 17px/1.25 var(--font-d); letter-spacing: -0.01em; }
 .cmp__price { font-weight: 700; }
 .cmp__table tbody td::first-letter { text-transform: uppercase; }
