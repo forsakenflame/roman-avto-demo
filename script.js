@@ -997,6 +997,14 @@
     if (document.readyState === 'complete') afterLoad();
     else window.addEventListener('load', afterLoad, { once: true });
     setTimeout(start, 3500); // запасной таймер: если что-то долго грузится, машина всё равно приедет
+    // Обновление страницы: браузер ещё показывает старую страницу со стоящей машиной, потом новую — где она
+    // только въезжает. Получалось «мигание». Прячем машину на старой странице сразу при уходе.
+    // (ссылки tel:/WhatsApp тоже вызывают это событие, но страница остаётся — тогда машина возвращается)
+    window.addEventListener('beforeunload', () => {
+      stage.classList.add('is-leaving');
+      setTimeout(() => stage.classList.remove('is-leaving'), 1500);
+    });
+    window.addEventListener('pageshow', () => stage.classList.remove('is-leaving'));
   })();
 
   /* ---------- Машина на главной уезжает при прокрутке вниз ---------- */

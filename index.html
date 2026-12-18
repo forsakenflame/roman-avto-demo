@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body>
   <a class="skip" href="#catalog" data-i18n="skip">Перейти к каталогу</a>
@@ -136,6 +136,7 @@
               <symbol id="sTire" viewBox="-30 -30 60 60">
                 <circle r="29" fill="#07090c"/>
                 <circle r="27.8" fill="none" stroke="#20262e" stroke-width="1.4"/>
+                <path d="M-24.71 -9.00A26.3 26.3 0 0 1 24.71 -9.00" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
                 <circle r="22" fill="#12161b"/>
                 <circle r="18" fill="#4b535d"/>
                 <circle r="15.6" fill="none" stroke="#2b3138" stroke-width="2.2" stroke-dasharray="1.1 2.4"/>
@@ -143,10 +144,12 @@
                 <circle r="13" fill="none" stroke="#262c34" stroke-width="4"/>
               </symbol>
               <symbol id="sSpokes" viewBox="-30 -30 60 60">
-                <circle r="21.8" fill="none" stroke="#aeb8c4" stroke-width="1.3"/>
-                <path d="M-0.7 -6.0L-2.5 -20.3M0.7 -6.0L2.5 -20.3M5.4 -2.5L18.6 -8.7M5.9 -1.1L20.1 -3.9M4.1 4.4L14.0 15.0M2.9 5.2L9.9 17.9M-2.9 5.2L-9.9 17.9M-4.1 4.4L-14.0 15.0M-5.9 -1.1L-20.1 -3.9M-5.4 -2.5L-18.6 -8.7" stroke="#3e464f" stroke-width="3.2" stroke-linecap="round"/>
-                <path d="M-0.7 -6.0L-2.5 -20.3M0.7 -6.0L2.5 -20.3M5.4 -2.5L18.6 -8.7M5.9 -1.1L20.1 -3.9M4.1 4.4L14.0 15.0M2.9 5.2L9.9 17.9M-2.9 5.2L-9.9 17.9M-4.1 4.4L-14.0 15.0M-5.9 -1.1L-20.1 -3.9M-5.4 -2.5L-18.6 -8.7" stroke="#7d8793" stroke-width="1" stroke-linecap="round"/>
-                <circle r="5.5" fill="#2a3038" stroke="#8e98a4" stroke-width=".8"/>
+                <path d="M0.51 -6.12L-0.43 -20.92L-5.00 -20.32L-2.07 -5.78Z M2.07 -5.78L5.00 -20.32L0.43 -20.92L-0.51 -6.12Z M5.98 -1.41L19.76 -6.88L17.78 -11.03L4.86 -3.76Z M6.14 0.18L20.87 -1.53L20.03 -6.05L5.66 -2.37Z M3.19 5.25L12.65 16.67L15.99 13.50L5.07 3.46Z M1.72 5.89L7.90 19.38L11.95 17.18L4.01 4.65Z M-4.01 4.65L-11.95 17.18L-7.90 19.38L-1.72 5.89Z M-5.07 3.46L-15.99 13.50L-12.65 16.67L-3.19 5.25Z M-5.66 -2.37L-20.03 -6.05L-20.87 -1.53L-6.14 0.18Z M-4.86 -3.76L-17.78 -11.03L-19.76 -6.88L-5.98 -1.41Z" fill="#c2cbd5" stroke="#4d5661" stroke-width=".5" stroke-linejoin="round"/>
+                <path d="M-0.91 -6.94L-2.56 -19.43 M0.91 -6.94L2.56 -19.43 M6.32 -3.01L17.69 -8.44 M6.88 -1.28L19.27 -3.57 M4.82 5.08L13.49 14.22 M3.34 6.15L9.35 17.22 M-3.34 6.15L-9.35 17.22 M-4.82 5.08L-13.49 14.22 M-6.88 -1.28L-19.27 -3.57 M-6.32 -3.01L-17.69 -8.44" stroke="#f1f4f7" stroke-opacity=".7" stroke-width=".6" stroke-linecap="round"/>
+                <circle r="21.4" fill="none" stroke="#d9e0e8" stroke-width="1.7"/>
+                <circle r="20.3" fill="none" stroke="#3a424b" stroke-width=".6"/>
+                <circle r="5.4" fill="#9aa5b1" stroke="#2a3038" stroke-width=".7"/>
+                <circle r="2.5" fill="#2a3038"/><circle cx="2.29" cy="-3.16" r=".75" fill="#e3e8ee"/><circle cx="3.71" cy="1.21" r=".75" fill="#e3e8ee"/><circle cx="0.00" cy="3.90" r=".75" fill="#e3e8ee"/><circle cx="-3.71" cy="1.21" r=".75" fill="#e3e8ee"/><circle cx="-2.29" cy="-3.16" r=".75" fill="#e3e8ee"/>
               </symbol>
               <linearGradient id="hBody" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#ff8f7f"/>
@@ -183,10 +186,20 @@
                 <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
                 <stop offset="1" stop-color="#fff" stop-opacity="0"/>
               </linearGradient>
+              <linearGradient id="hWheelLight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+                <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".42"/>
+              </linearGradient>
+              <linearGradient id="hFloor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8fb8ec" stop-opacity="0"/>
+                <stop offset="1" stop-color="#8fb8ec" stop-opacity=".22"/>
+              </linearGradient>
               <filter id="hGlow" x="-40%" y="-300%" width="180%" height="700%"><feGaussianBlur stdDeviation="2.4"/></filter>
               <clipPath id="hClip"><path id="hBodyPath" d="M14 132C11 128 10 122 11 117C12 111 16 106 24 102C36 90 68 78.2 111.4 78.7C112.6 78.6 113.4 78.8 114 79C138 66 158 55 182 50C200 47 232 47 250 48.5C280 52 310 58 334 62L372 64L398 60C402 59.6 404 61.5 403.4 64.5L401 74C404 86 406 100 406 116C406 126 404 132 400 136H369.6A37 37 0 0 0 298.4 136H122A35 35 0 0 0 54 136H20C17 136 15 134.4 14 132Z"/></clipPath>
             </defs>
             <ellipse class="hcar__shadow" cx="210" cy="160" rx="202" ry="8" fill="#000" opacity=".7"/>
+            <circle cx="88" cy="128" r="34.5" fill="#06080a"/><circle cx="334" cy="126" r="36.5" fill="#06080a"/>
             <use href="#hBodyPath" fill="url(#hBody)"/>
             <g clip-path="url(#hClip)">
               <!-- блики: «плечо» над задним колесом и острая грань от переднего колеса к воздухозаборнику -->
@@ -202,11 +215,19 @@
               <path d="M140 112C170 108 200 104.6 214 103.4" fill="none" stroke="#5a0a12" stroke-opacity=".3" stroke-width="1"/>
               <path d="M184 49.4C204 46.9 232 46.9 250 48.2" fill="none" stroke="#ffc0b5" stroke-opacity=".55" stroke-width="1"/>
               <path d="M128 134.4H294" stroke="#ff7a6c" stroke-opacity=".3" stroke-width=".8"/>
+              <path d="M16 117C120 111 262 105 406 101" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="9"/>
+              <rect x="0" y="118" width="420" height="22" fill="url(#hFloor)"/>
             </g>
             <path d="M54 131A34.5 34.5 0 0 1 122 131" fill="none" stroke="#ff9686" stroke-opacity=".45" stroke-width="1.2"/>
             <path d="M298 131A36.5 36.5 0 0 1 370 131" fill="none" stroke="#ff9686" stroke-opacity=".45" stroke-width="1.2"/>
             <!-- стёкла: сильно заваленное лобовое, короткая крыша -->
             <path d="M115 80.5C138 68 158 57.5 181 52.6C200 50 228 50 246 51.5L266 66.5C232 70 192 74.5 158 79.8L140 81.6C130 82 121 81.8 115 80.5Z" fill="url(#hGlass)"/>
+            <path d="M205.5 64V58.6C205.5 55.4 208 53.6 211.6 53.6S217.6 55.4 217.6 58.6V64.6Z" fill="#1c242e"/>
+            <path d="M207 56.4C208.6 55 211 54.6 213.4 55" stroke="#3a4757" stroke-width=".8" fill="none"/>
+            <ellipse cx="168" cy="69" rx="2.4" ry="7" transform="rotate(-24 168 69)" fill="none" stroke="#1f2833" stroke-width="2"/>
+            <path d="M196 54.4C214 53 230 53 242 53.8" stroke="#fff" stroke-opacity=".1" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M140 81.8C182 76.2 226 70.8 266.5 66.6" fill="none" stroke="#0b0d11" stroke-width="1.8"/>
+            <path d="M140 83.2C182 77.6 226 72.2 266.5 68" fill="none" stroke="#ffb0a3" stroke-opacity=".45" stroke-width=".7"/>
             <path d="M234 51 249 69" stroke="#9b111b" stroke-width="4.5"/>
             <path d="M128 76C146 66 162 59 180 55" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.2" stroke-linecap="round"/>
             <!-- чёрная полоса крышки мотора до спойлера -->
@@ -216,6 +237,7 @@
             <path d="M141 81C142 76 148 73.5 155 74.5L157.5 81Z" fill="#c4202b"/>
             <path d="M141.5 80.5 157 80.5" stroke="#3a0810" stroke-width="1.2"/>
             <path d="M149.5 81.2v2.6" stroke="#3a0810" stroke-width="1.6"/>
+            <path d="M143 77.4C145.4 75.5 149.4 74.8 153.8 75.4" fill="none" stroke="#ffb3a6" stroke-opacity=".7" stroke-width=".8"/>
             <!-- ручка двери под воздухозаборником, боковые габариты -->
             <path d="M193 95.6h13" stroke="#3a0810" stroke-width="1.8" stroke-linecap="round"/>
             <path d="M193 94.6h13" stroke="#ff9a8c" stroke-opacity=".35" stroke-width=".7" stroke-linecap="round"/>
@@ -226,6 +248,9 @@
             <path d="M276 60.2 275 64.4M286 61.4 285 65.6M296 62.7 295 66.9M306 64 305 68.2M316 65.3 315 69.4" stroke="#39414b" stroke-width="1"/>
             <!-- дверь, лючок -->
             <path d="M132 83 135 132" stroke="#3a0810" stroke-width="1.2" stroke-opacity=".7"/>
+            <path d="M248.6 70C246.6 76 245.4 82 245.2 88.4" fill="none" stroke="#3a0810" stroke-width="1.2" stroke-opacity=".7"/>
+            <path d="M124.6 100C126 106 126.4 113 125.6 120" fill="none" stroke="#0b0d11" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M127.4 100.4C128.6 106 128.9 112.6 128.2 119.4" fill="none" stroke="#ff9a8c" stroke-opacity=".35" stroke-width=".7"/>
             <circle cx="276" cy="83" r="4.2" fill="none" stroke="#3a0810" stroke-opacity=".55" stroke-width="1"/>
             <!-- «клинок» бокового воздухозаборника -->
             <path d="M214 88.5C236 86.8 252 88 267 91L285 111C287 114 285.5 117 282 119L272 123L262 103.5C250 97.5 234 93.5 216 92.3Z" fill="#090b0e"/>
@@ -249,6 +274,8 @@
             <path d="M380 77.5 401.5 82" stroke="#ff2b3b" stroke-width="4" stroke-linecap="round"/>
             <path d="M380 77.5 401.5 82" stroke="#ff2b3b" stroke-width="11" stroke-linecap="round" opacity=".18"/>
             <path d="M384 84.5 402.5 88.3" stroke="#d3101f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M386.5 76.8 385.7 80.6M392 78 391.2 81.8M397.5 79.1 396.7 82.9" stroke="#8a0c16" stroke-width=".9"/>
+            <path d="M376 129.6V134.4M381 129V134M386 128.2V133.2" stroke="#2a3038" stroke-width="1.2"/>
             <rect x="391" y="126.5" width="12" height="5" rx="2.5" fill="#1a1f26" stroke="#8e98a4" stroke-width=".8"/>
             <g clip-path="url(#hClip)"><rect class="hcar__shine" x="-120" y="0" width="90" height="170" fill="url(#hShine)" transform="skewX(-18)"/></g>
             <g class="hcar__lamp">
@@ -259,8 +286,8 @@
               <circle cx="41" cy="102" r="1.4" fill="#fff"/>
             </g>
           </svg>
-          <div class="hwheel hwheel--f"><svg viewBox="-33 -33 66 66"><use href="#sTire" x="-33" y="-33" width="66" height="66"/><path d="M-15.2 -6.4A16.5 16.5 0 0 1 -6.4 -15.2" stroke="#ff3340" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg><div class="hcar__spin"><svg class="hcar__roll" viewBox="-33 -33 66 66"><use href="#sSpokes" x="-33" y="-33" width="66" height="66"/></svg></div></div>
-          <div class="hwheel hwheel--r"><svg viewBox="-35 -35 70 70"><use href="#sTire" x="-35" y="-35" width="70" height="70"/><path d="M-15.5 -6.6A16.8 16.8 0 0 1 -6.6 -15.5" stroke="#ff3340" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg><div class="hcar__spin"><svg class="hcar__roll" viewBox="-35 -35 70 70"><use href="#sSpokes" x="-35" y="-35" width="70" height="70"/></svg></div></div>
+          <div class="hwheel hwheel--f"><svg viewBox="-33 -33 66 66"><use href="#sTire" x="-33" y="-33" width="66" height="66"/><path d="M-15.2 -6.4A16.5 16.5 0 0 1 -6.4 -15.2" stroke="#ff3340" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg><div class="hcar__spin"><svg class="hcar__roll" viewBox="-33 -33 66 66"><use href="#sSpokes" x="-33" y="-33" width="66" height="66"/></svg></div><svg class="hwheel__light" viewBox="-33 -33 66 66"><circle r="21.6" fill="url(#hWheelLight)"/></svg></div>
+          <div class="hwheel hwheel--r"><svg viewBox="-35 -35 70 70"><use href="#sTire" x="-35" y="-35" width="70" height="70"/><path d="M-15.5 -6.6A16.8 16.8 0 0 1 -6.6 -15.5" stroke="#ff3340" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg><div class="hcar__spin"><svg class="hcar__roll" viewBox="-35 -35 70 70"><use href="#sSpokes" x="-35" y="-35" width="70" height="70"/></svg></div><svg class="hwheel__light" viewBox="-35 -35 70 70"><circle r="21.6" fill="url(#hWheelLight)"/></svg></div>
           <div class="stage__beam"></div>
           </div>
         </div>
@@ -603,8 +630,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=58"></script>
-  <script src="i18n.js?v=58"></script>
-  <script src="script.js?v=58"></script>
+  <script src="data.js?v=59"></script>
+  <script src="i18n.js?v=59"></script>
+  <script src="script.js?v=59"></script>
 </body>
 </html>

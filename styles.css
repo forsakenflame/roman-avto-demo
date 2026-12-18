@@ -174,7 +174,7 @@ em { font-style: normal; color: var(--accent); }
 }
 @keyframes lightOn { to { opacity: 1; } }
 /* въезд: 4,4 с из-за правого края после загрузки страницы, мягкое торможение, в конце нос чуть «клюёт» */
-.stage { --drive: 4.4s; --drive-ease: cubic-bezier(.16, .56, .2, 1); }
+.stage { --drive: 4.4s; --drive-ease: cubic-bezier(.33, .42, .22, 1); }
 /* до загрузки страницы машина ждёт за правым краем экрана (уже нарисованная, чтобы старт был без рывка),
    анимации стоят на паузе до класса is-ready (ставит script.js, он же считает --from) */
 .stage:not(.is-ready)::before, .stage:not(.is-ready) * { animation-play-state: paused !important; }
@@ -204,7 +204,9 @@ em { font-style: normal; color: var(--accent); }
   background: radial-gradient(50% 40% at 50% 10%, rgba(170, 195, 225, .16), transparent 70%);
 }
 /* приезжает из-за правого края экрана и мягко тормозит */
-@keyframes driveIn { from { transform: translateX(var(--from, 120%)); } to { transform: none; } }
+@keyframes driveIn { from { transform: translateX(var(--from, 100vw)); } to { transform: none; } }
+/* при обновлении страницы старая страница ещё секунду видна — прячем на ней машину, чтобы не мигала */
+.stage.is-leaving .stage__car { opacity: 0; }
 .hcar__spin { animation: spin var(--drive) .15s var(--drive-ease) both; }
 @keyframes spin { from { transform: rotate(900deg); } to { transform: rotate(0deg); } }
 /* фары уже на машине, а свет в них зажигается после остановки */
