@@ -542,10 +542,12 @@
   const track = $('#galTrack'), dotsEl = $('#galDots');
   let slideCount = 0, slideNow = 0, settleTimer = 0;
   let galTarget = null, touching = false; // куда едет лента после стрелок; держит ли человек палец на фото
-  // Бесконечная листалка: по краям стоят копии последнего и первого кадра. Долистали до копии —
+  // Бесконечная листалка: по краям стоят копии кадров (до трёх с каждой стороны). Долистали до копии —
   // незаметно перескакиваем на настоящий кадр, и можно листать по кругу в обе стороны.
+  // Запас в несколько копий нужен для быстрых свайпов на телефоне: с одной копией лента упиралась в край.
   const looped = () => slideCount > 1;
-  const off = () => (looped() ? 1 : 0);
+  const off = () => (looped() ? Math.min(slideCount, 3) : 0);
+  const galW = () => track.getBoundingClientRect().width || 1; // точная ширина кадра (clientWidth округляет)
   const cloneOf = (html) => html.replace('<div class="gal__slide', '<div aria-hidden="true" class="is-clone gal__slide');
   const fillGallery = (c) => {
     const d = t();
@@ -554,7 +556,8 @@
       : [silSVG(c.body, c.hex), viewSVG(c, false), viewSVG(c, true)].map((svg, i) =>
           `<div class="gal__slide">${svg}<span class="gal__cap" data-v="${i}">${esc([d.views.side, d.views.front, d.views.rear][i])} · ${esc(d.drawNote)}</span></div>`);
     slideCount = slides.length; slideNow = 0;
-    track.innerHTML = (looped() ? [cloneOf(slides[slideCount - 1]), ...slides, cloneOf(slides[0])] : slides).join('');
+    const k = off();
+    track.innerHTML = (k ? [...slides.slice(-k).map(cloneOf), ...slides, ...slides.slice(0, k).map(cloneOf)] : slides).join('');
     resetTrack();
     dotsEl.innerHTML = slideCount > 1 ? slides.map((_, i) => `<span${i ? '' : ' class="is-on"'}></span>`).join('') : '';
     $('#galPrev').hidden = $('#galNext').hidden = slideCount < 2;
@@ -579,7 +582,7 @@
   // поэтому зовём это и после показа окна. Привязку к кадрам на миг выключаем, чтобы она не вернула прежний кадр.
   const resetTrack = () => {
     track.style.scrollSnapType = 'none';
-    track.scrollLeft = off() * track.clientWidth;
+    track.scrollLeft = off() * galW();
     slideNow = 0; galTarget = null;
     requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
   };
@@ -591,21 +594,21 @@
   // Перескок с копии на настоящий кадр (картинка та же, глазу не видно). Сдвигаем ровно на длину ленты.
   const jump = (dir) => {
     track.style.scrollSnapType = 'none';
-    track.scrollLeft += dir * slideCount * track.clientWidth;
+    track.scrollLeft += dir * slideCount * galW();
     requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
   };
   // Стрелки считают от места, куда лента уже едет (galTarget), а не от округлённого текущего кадра:
   // иначе при быстрых нажатиях лента разворачивалась и пролистывала все фото назад.
   const goStep = (dir) => {
-    const w = track.clientWidth || 1;
+    const w = galW(), k = off();
     let pos = galTarget ?? Math.round(track.scrollLeft / w);
     if (looped()) {
-      // стоим (или едем) на копию у края и жмём дальше — сначала переносимся на настоящий кадр
-      if ((pos <= 0 && dir < 0) || (pos >= slideCount + 1 && dir > 0)) {
-        const d = pos <= 0 ? 1 : -1;
+      // стоим (или едем) на копию и жмём дальше к краю — сначала переносимся на настоящий кадр
+      if ((pos < k && dir < 0) || (pos >= k + slideCount && dir > 0)) {
+        const d = pos < k ? 1 : -1;
         jump(d); pos += d * slideCount;
       }
-      pos = Math.max(0, Math.min(slideCount + 1, pos + dir));
+      pos = Math.max(0, Math.min(slideCount + 2 * k - 1, pos + dir));
     } else pos = Math.max(0, Math.min(slideCount - 1, pos + dir));
     galTarget = pos;
     track.scrollTo({ left: pos * w, behavior: reduced ? 'auto' : 'smooth' });
@@ -614,17 +617,17 @@
   // и палец убран: раньше перескок срабатывал посреди свайпа, и лента уезжала на другое фото.
   const settle = () => {
     if (touching) return;
-    const w = track.clientWidth || 1, pos = Math.round(track.scrollLeft / w);
+    const w = galW(), pos = Math.round(track.scrollLeft / w), k = off();
     if (Math.abs(track.scrollLeft - pos * w) > 2) return; // ещё едет к кадру — дождёмся остановки
     galTarget = null;
-    if (!looped() || (pos !== 0 && pos !== slideCount + 1)) return;
-    jump(pos === 0 ? 1 : -1);
+    if (!looped() || (pos >= k && pos < k + slideCount)) return;
+    jump(pos < k ? 1 : -1);
   };
   let galRaf = 0;
   track.addEventListener('scroll', () => {
     cancelAnimationFrame(galRaf);
     galRaf = requestAnimationFrame(() => {
-      const pos = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      const pos = Math.round(track.scrollLeft / galW());
       const i = slideCount ? (((pos - off()) % slideCount) + slideCount) % slideCount : 0;
       if (i !== slideNow) { slideNow = i; updateArrows(); }
     });
@@ -633,7 +636,15 @@
   }, { passive: true });
   track.addEventListener('scrollend', () => { clearTimeout(settleTimer); settle(); });
   // палец или колесо мыши — дальше листает сам человек, цель стрелок забываем
-  track.addEventListener('touchstart', () => { touching = true; galTarget = null; }, { passive: true });
+  // Новое касание: лента под пальцем всё равно останавливается — если она на копиях, сразу переносим
+  // на настоящие кадры (картинка та же), чтобы впереди всегда был запас и при быстрых свайпах.
+  track.addEventListener('touchstart', () => {
+    touching = true; galTarget = null;
+    if (!looped()) return;
+    const k = off(), pos = track.scrollLeft / galW();
+    if (pos < k - 0.5) jump(1);
+    else if (pos > k + slideCount - 0.5) jump(-1);
+  }, { passive: true });
   const untouch = () => { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 160); };
   track.addEventListener('touchend', untouch, { passive: true });
   track.addEventListener('touchcancel', untouch, { passive: true });
