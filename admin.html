@@ -133,6 +133,24 @@
     .tag--sold { background: rgba(160, 172, 188, .16); color: #b9c3cf; }
     .tag--hid { background: rgba(255, 122, 122, .14); color: #ffaaaa; }
     .it.is-dim .it__pic img { opacity: .5; }
+    /* компьютер: карточки сеткой 2–3 в ряд, фото сверху */
+    @media (min-width: 860px) {
+      .wrap.is-wide { width: min(1180px, 100%); padding-left: 32px; padding-right: 32px; }
+      .is-wide .filters { margin: 0 0 18px; padding: 0; }
+      .is-wide .list { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+      .is-wide .it { grid-template-columns: 1fr; align-items: start; gap: 0; padding: 0; overflow: hidden; border-radius: var(--r); }
+      .is-wide .it__pic { width: 100%; aspect-ratio: 16 / 10; border-radius: 0; }
+      .is-wide .it__pic svg { width: 84px; height: 84px; }
+      .is-wide .it__txt { padding: 14px 16px 16px; min-width: 0; }
+      .is-wide .it__name { font-size: 17px; }
+      .is-wide .skel { height: auto; aspect-ratio: 300 / 270; }
+      .is-wide .empty { grid-column: 1 / -1; }
+    }
+    @media (min-width: 860px) and (hover: hover) {
+      .is-wide .it { transition: border-color .15s, background-color .15s, transform .2s var(--ease), box-shadow .2s var(--ease); }
+      .is-wide .it:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .9); }
+    }
+    .it__txt { min-width: 0; }
     .empty { text-align: center; color: var(--ink-soft); padding: 40px 10px; }
     .skel { height: 94px; border-radius: 14px; background: linear-gradient(90deg, var(--surface) 0%, #1c222b 50%, var(--surface) 100%); background-size: 200% 100%; animation: sk 1.2s linear infinite; }
     @keyframes sk { to { background-position: -200% 0; } }
@@ -405,6 +423,7 @@
     let view = '';
     const show = (name) => {
       view = name;
+      $('.wrap').classList.toggle('is-wide', name === 'list');
       Object.entries(views).forEach(([k, el]) => { el.hidden = k !== name; });
       $('#bar').hidden = name === 'login';
       $('#save').hidden = name !== 'form';
@@ -508,7 +527,7 @@
         const km = +digits(c.km) ? `${group(c.km)} км` : 'новая';
         return `<button class="it${st === 'ok' ? '' : ' is-dim'}" type="button" data-row="${c.row}">
           <span class="it__pic">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : CAR_IC}</span>
-          <span><span class="it__name">${esc(c.brand)} ${esc(c.model)}</span>
+          <span class="it__txt"><span class="it__name">${esc(c.brand)} ${esc(c.model)}</span>
             <span class="it__meta">${esc(c.year)} · ${km} · ${(c.photos || []).length} фото</span>
             <span class="it__price">${group(c.price)} ₸ ${old} ${tag}</span></span>
         </button>`;
