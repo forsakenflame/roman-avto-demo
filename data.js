@@ -24,7 +24,7 @@ window.RA_CONFIG = {
   // Страница «Добавить машину» (add.html) для сотрудников салона: фото с телефона → Google Диск,
   // строка → лист «Машины». Сюда — ссылка …/exec скрипта roman-avto-tools/add-car.gs
   // (как подключить — в начале того файла). Пусто = страница в демо-режиме, ничего не сохраняет.
-  addUrl: '',
+  addUrl: 'https://script.google.com/macros/s/AKfycbz4BwlnkIZodmxVcihohIcO0ZYrnqlQHNiWQ5z5HSK03iq1sdLxV9uszR9s0NPzQ9Ng/exec',
 
   // Телефон салона для кнопки «Позвонить» (из их карточки 2ГИС). Пусто = кнопки нет.
   phone: '+7 777 242 13 44',
