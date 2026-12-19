@@ -102,6 +102,7 @@ em { font-style: normal; color: var(--accent); }
   .header__wa span { display: none; }
   .header__wa { width: 44px; padding: 0; }
   .burger { display: block; }
+  .header__end { margin-left: auto; } /* меню выпадает отдельно, поэтому язык, WhatsApp и меню прижимаем вправо сами */
   .nav {
     position: fixed; inset: var(--head-h) 0 auto; flex-direction: column; gap: 0;
     padding: 8px var(--pad) 20px; background: rgba(12, 15, 19, .98); box-shadow: 0 1px 0 var(--line), 0 30px 40px -20px #000;
@@ -111,7 +112,7 @@ em { font-style: normal; color: var(--accent); }
   .nav.is-open { opacity: 1; transform: none; visibility: visible; transition: opacity .25s var(--ease), transform .3s var(--ease); }
   .nav a { padding: 14px 4px; border-radius: 0; font-size: 18px; color: var(--ink); border-bottom: 1px solid var(--line); }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .header__in { gap: 10px; }
   .logo__word { font-size: 13px; }
   .logo__mark { width: 32px; height: 32px; }
@@ -733,13 +734,14 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .modal__btns { margin-top: auto; display: grid; gap: 10px; }
 @media (max-width: 720px) {
   .modal { padding: 0; place-items: end stretch; }
-  .modal__box { grid-template-columns: minmax(0, 1fr); max-height: 92svh; border-radius: 24px 24px 0 0; transform: translateY(40px); }
+  /* одна колонка — обычным блоком, не сеткой: Safari в сетке считал высоту фото нулевой, и фото наезжало на данные */
+  .modal__box { display: block; max-height: 92svh; border-radius: 24px 24px 0 0; transform: translateY(40px); }
   .modal__pic { min-height: 0; aspect-ratio: var(--ar, 4 / 3); }
   .modal__body { padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); }
 }
 /* планшет стоя: фото сверху на всю ширину, данные под ним */
 @media (min-width: 721px) and (max-width: 900px) {
-  #modal .modal__box { width: min(620px, 100%); grid-template-columns: minmax(0, 1fr); }
+  #modal .modal__box { width: min(620px, 100%); display: block; }
   #modal .modal__pic { min-height: 0; aspect-ratio: var(--ar, 4 / 3); }
 }
 /* компьютер: фото крупно — окно почти во весь экран, рамка по форме фото, данные в узкой колонке справа */
