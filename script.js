@@ -562,6 +562,7 @@
     dotsEl.innerHTML = slideCount > 1 ? slides.map((_, i) => `<span${i ? '' : ' class="is-on"'}></span>`).join('') : '';
     $('#galPrev').hidden = $('#galNext').hidden = slideCount < 2;
     $('#galTag').innerHTML = tag(c);
+    $('#galFull').hidden = !c.photosBig.length;
     updateArrows();
     fitPic();
   };
@@ -652,6 +653,135 @@
   $('#galPrev').addEventListener('click', () => goStep(-1));
   $('#galNext').addEventListener('click', () => goStep(1));
 
+  /* ---------- Фото на весь экран ----------
+     Клик по фото (или кнопка в углу) открывает его крупно. Листается стрелками, клавишами ← →
+     и свайпом; свайп вниз, Esc, крестик или клик мимо фото — закрыть. При закрытии листалка
+     в окне машины встаёт на то фото, которое смотрели. */
+  const lb = $('#lb'), lbImg = $('#lbImg'), lbStage = $('#lbStage');
+  let lbList = [], lbI = 0, lbToken = 0, lbFocus = null, lbTimer = 0;
+  const lbFade = reduced ? 0 : 170;
+  const lbPreload = (i) => {
+    const n = lbList.length;
+    if (n > 1) [i + 1, i - 1].forEach((k) => { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = lbList[((k % n) + n) % n]; });
+  };
+  const lbSet = (i) => {
+    lbI = i;
+    $('#lbCount').textContent = lbList.length > 1 ? `${i + 1} / ${lbList.length}` : '';
+    lbPreload(i);
+  };
+  // dir: 0 — просто показать; ±1 — старое фото уезжает, новое въезжает с другой стороны
+  const lbShow = async (i, dir = 0, from = 0) => {
+    const tok = ++lbToken;
+    lbSet(i);
+    if (dir && lbFade) {
+      lbImg.style.transition = 'none';
+      lbImg.style.transform = `translateX(${from}px)`;
+      void lbImg.offsetWidth;
+      lbImg.style.transition = `transform ${lbFade}ms ease-in, opacity ${lbFade}ms ease-in`;
+      lbImg.style.transform = `translateX(${from - dir * 90}px)`;
+      lbImg.style.opacity = '0';
+      await new Promise((r) => setTimeout(r, lbFade));
+      if (tok !== lbToken) return;
+    }
+    lbImg.classList.remove('is-in');
+    lbImg.style.transition = 'none';
+    lbImg.style.transform = dir ? `translateX(${dir * 90}px)` : '';
+    lbImg.style.opacity = '';
+    lbImg.src = lbList[i];
+    try { await lbImg.decode(); } catch (e) { /* покажем как есть */ }
+    if (tok !== lbToken) return;
+    void lbImg.offsetWidth;
+    lbImg.style.transition = '';
+    lbImg.style.transform = '';
+    lbImg.classList.add('is-in');
+  };
+  const lbBack = () => { // палец отпустили, не долистав, — фото возвращается на место
+    lbImg.style.transition = ''; lbImg.style.transform = ''; lbImg.style.opacity = ''; lb.style.backgroundColor = '';
+  };
+  const lbStep = (dir, from = 0) => {
+    const n = lbList.length;
+    if (n < 2) { lbBack(); return; }
+    lbShow((((lbI + dir) % n) + n) % n, dir, from);
+  };
+  const openLb = (i, byKey) => {
+    const c = modalCar;
+    if (!c || !c.photosBig.length) return;
+    clearTimeout(lbTimer);
+    lbList = c.photosBig;
+    lbImg.alt = c.name;
+    $('#lbName').textContent = c.name;
+    $('#lbPrev').hidden = $('#lbNext').hidden = lbList.length < 2;
+    lbFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : $('#galFull');
+    lb.hidden = false;
+    lbShow(Math.max(0, Math.min(lbList.length - 1, i)));
+    requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add('is-open')));
+    // с клавиатуры — фокус на крестик (видно кольцо), пальцем или мышью — на само окно, без кольца
+    (byKey ? $('#lbX') : lb).focus({ preventScroll: true });
+  };
+  const closeLb = () => {
+    if (lb.hidden || !lb.classList.contains('is-open')) return;
+    lbToken++;
+    lb.classList.remove('is-open');
+    lbImg.classList.remove('is-in');
+    lb.style.backgroundColor = '';
+    // листалка в окне машины — на то же фото
+    if (slideCount > 1 && lbI !== slideNow) {
+      track.style.scrollSnapType = 'none';
+      track.scrollLeft = (off() + lbI) * galW();
+      requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
+      slideNow = lbI; galTarget = null; updateArrows();
+    }
+    lbTimer = setTimeout(() => { lb.hidden = true; lbImg.style.cssText = ''; }, 300);
+    if (lbFocus && lbFocus.isConnected) lbFocus.focus({ preventScroll: true });
+  };
+  track.addEventListener('click', (e) => { if (e.target.closest('.gal__slide--photo')) openLb(slideNow); });
+  $('#galFull').addEventListener('click', (e) => openLb(slideNow, e.detail === 0));
+  $('#lbX').addEventListener('click', closeLb);
+  $('#lbPrev').addEventListener('click', () => lbStep(-1));
+  $('#lbNext').addEventListener('click', () => lbStep(1));
+  lbStage.addEventListener('click', (e) => { if (e.target === lbStage) closeLb(); });
+  // Клавиши, пока открыто фото, не доходят до окна машины (иначе Esc закрыл бы и его)
+  window.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') lbStep(e.key === 'ArrowRight' ? 1 : -1);
+    else if (e.key === 'Tab') {
+      const f = $$('button', lb).filter((b) => !b.hidden && b.offsetParent);
+      const k = f.indexOf(document.activeElement);
+      e.preventDefault();
+      if (f.length) f[k < 0 ? (e.shiftKey ? f.length - 1 : 0) : (k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    } else return;
+    e.stopImmediatePropagation();
+  }, true);
+  // Свайп: влево/вправо — листать, вниз — закрыть
+  let sw = null;
+  lbStage.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { sw = null; return; }
+    sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, dy: 0, axis: '' };
+  }, { passive: true });
+  lbStage.addEventListener('touchmove', (e) => {
+    if (!sw || e.touches.length !== 1) return;
+    sw.dx = e.touches[0].clientX - sw.x; sw.dy = e.touches[0].clientY - sw.y;
+    if (!sw.axis && Math.hypot(sw.dx, sw.dy) > 8) sw.axis = Math.abs(sw.dx) > Math.abs(sw.dy) ? 'x' : 'y';
+    if (!sw.axis) return;
+    lbImg.style.transition = 'none';
+    if (sw.axis === 'x') lbImg.style.transform = `translateX(${sw.dx}px)`;
+    else {
+      const dy = Math.max(0, sw.dy);
+      lbImg.style.transform = `translateY(${dy}px) scale(${1 - Math.min(dy / 2000, 0.12)})`;
+      lb.style.backgroundColor = `rgba(4, 5, 8, ${1 - Math.min(dy / 600, 0.5)})`;
+    }
+  }, { passive: true });
+  const swEnd = () => {
+    if (!sw) return;
+    const { dx, dy, axis } = sw; sw = null;
+    if (axis === 'x' && Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1, dx);
+    else if (axis === 'y' && dy > 100) closeLb();
+    else lbBack();
+  };
+  lbStage.addEventListener('touchend', swEnd, { passive: true });
+  lbStage.addEventListener('touchcancel', swEnd, { passive: true });
+
   const fillFav = (c) => {
     const on = favs.has(c.slug);
     $('#mFav').setAttribute('aria-pressed', String(on));
@@ -704,6 +834,7 @@
   };
   const closeModal = () => {
     if (modal.hidden) return;
+    if (!lb.hidden) closeLb();
     modal.classList.remove('is-open');
     document.body.classList.remove('is-locked');
     setUrl(null);

@@ -92,6 +92,8 @@ window.RA_I18N = {
     favOnly: 'Таңдаулы',
     prevPhoto: 'Алдыңғы фото',
     nextPhoto: 'Келесі фото',
+    fullPhoto: 'Фотоны толық экранда ашу',
+    lbAria: 'Толық экрандағы фото',
     phoneT: 'Телефон',
     call: 'Қоңырау шалу',
     linkAria: 'Көлікке сілтеме',
