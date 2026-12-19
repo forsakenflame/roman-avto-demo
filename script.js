@@ -1152,8 +1152,11 @@
       car.style.setProperty('--from', `${Math.ceil(window.innerWidth - left + 12)}px`);
     };
     // запуск через два кадра: браузер успевает нарисовать машину за краем до того, как она поедет
+    // пока на сайте окно пароля (gate.js), машина ждёт и приезжает уже после входа
+    const locked = () => document.documentElement.classList.contains('ra-locked');
+    document.addEventListener('ra:unlock', () => setTimeout(start, reduced ? 0 : 450), { once: true });
     const start = () => {
-      if (done) return;
+      if (done || locked()) return;
       place(); done = true;
       requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('is-ready')));
     };
