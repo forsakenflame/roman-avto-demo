@@ -742,6 +742,12 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
   #modal .modal__box { width: min(620px, 100%); grid-template-columns: minmax(0, 1fr); }
   #modal .modal__pic { min-height: 0; aspect-ratio: var(--ar, 4 / 3); }
 }
+/* компьютер: фото крупно — окно почти во весь экран, рамка по форме фото, данные в узкой колонке справа */
+@media (min-width: 901px) {
+  #modal .modal__box { width: min(1440px, 100%); grid-template-columns: minmax(0, 1fr) clamp(340px, 27vw, 400px); }
+  /* высота = ширина колонки фото ÷ форма фото (--ar), но не выше экрана */
+  #modal .modal__pic { min-height: max(460px, min(calc(100svh - 42px), calc((min(1440px, 100vw - 40px) - clamp(340px, 27vw, 400px)) / var(--ar, 1.3333)))); }
+}
 body.is-locked { overflow: hidden; }
 
 /* ---------- Сравнение ---------- */
